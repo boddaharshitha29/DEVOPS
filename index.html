@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f4f6f9;
+        }
+
+        header {
+            background-color: #2c7be5;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav {
+            background: #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, select, button {
+            padding: 8px;
+            margin: 5px;
+            width: 90%;
+        }
+
+        button {
+            background: #2c7be5;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1a5edb;
+        }
+
+        footer {
+            text-align: center;
+            background: #2c7be5;
+            color: white;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Hospital Management System</h1>
+    <p>Manage Patients & Appointments</p>
+</header>
+
+<nav>
+    <a href="#patient">Patient Registration</a>
+    <a href="#doctor">Doctors</a>
+    <a href="#appointment">Appointment</a>
+</nav>
+
+<div class="container">
+
+    <!-- Patient Registration -->
+    <div class="card" id="patient">
+        <h2>Patient Registration</h2>
+        <input type="text" id="pname" placeholder="Enter Name">
+        <input type="number" id="page" placeholder="Enter Age">
+        <select id="pgender">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+        <button onclick="registerPatient()">Register</button>
+        <p id="patientMsg"></p>
+    </div>
+
+    <!-- Doctor List -->
+    <div class="card" id="doctor">
+        <h2>Doctors Available</h2>
+        <ul>
+            <li>Dr. Ravi - Cardiologist</li>
+            <li>Dr. Priya - Dermatologist</li>
+            <li>Dr. Arun - Neurologist</li>
+        </ul>
+    </div>
+
+    <!-- Appointment Booking -->
+    <div class="card" id="appointment">
+        <h2>Book Appointment</h2>
+        <input type="text" id="aname" placeholder="Patient Name">
+        <select id="doctor">
+            <option>Dr. Ravi</option>
+            <option>Dr. Priya</option>
+            <option>Dr. Arun</option>
+        </select>
+        <input type="date" id="date">
+        <button onclick="bookAppointment()">Book</button>
+        <p id="appointMsg"></p>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Hospital System</p>
+</footer>
+
+<script>
+    function registerPatient() {
+        let name = document.getElementById("pname").value;
+        let age = document.getElementById("page").value;
+
+        if (name === "" || age === "") {
+            document.getElementById("patientMsg").innerHTML = "Please fill all details";
+        } else {
+            document.getElementById("patientMsg").innerHTML = "Patient Registered Successfully!";
+        }
+    }
+
+    function bookAppointment() {
+        let name = document.getElementById("aname").value;
+        let doctor = document.getElementById("doctor").value;
+        let date = document.getElementById("date").value;
+
+        if (name === "" || date === "") {
+            document.getElementById("appointMsg").innerHTML = "Fill all fields!";
+        } else {
+            document.getElementById("appointMsg").innerHTML = 
+                "Appointment booked with " + doctor + " on " + date;
+        }
+    }
+</script>
+
+</body>
+</html>
